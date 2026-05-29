@@ -1,0 +1,319 @@
+/* === 2. BOTÓN ESTILO GHOST (De la clase) ===
+   Botón elegante con bordes y fondo transparente que cambia en hover. */
+.ghost {
+    display: inline-block;
+    padding: 10px 25px;
+    margin-top: 15px;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    
+    color: #7a0d0d;
+    border: 2px solid #7d2c2c;
+    background-color: transparent;
+}
+
+.ghost:hover {
+    background-color: beige;
+    color: #750808;
+    border-color: beige;
+}
+
+
+/* === 3. BASES DEL DISEÑO EDITORIAL === */
+.bg-dark-editorial {
+    background-color: #121214; /* Un gris muy oscuro para dar atmósfera misteriosa */
+}
+
+.bg-darker-editorial {
+    background-color: #09090b; /* Aún más oscuro para el pie de página */
+}
+
+.text-light-editorial {
+    color: #dedbe4; /* Texto claro para una lectura cómoda en la oscuridad */
+}
+
+.bg-navbar {
+    background-color: #1a1a1d; /* Fondo de la barra de navegación */
+}
+
+/* Fuentes personalizadas */
+.font-serif {
+    font-family: 'Lora', Georgia, serif;
+}
+
+.menu-principal .nav-link {
+    font-family: 'Lora', serif; /* Aquí dices que usas la fuente Lora */
+    font-size: 16px;
+    font-weight: 600;
+    color: #c9c9c9;
+    text-transform: uppercase; /* Pone todo en mayúsculas */
+}
+
+.menu-principal .nav-link:hover {
+    color: #ff2b3d; /* Cambia color al pasar el mouse */
+}
+
+/* Alineación justificada (Requisito 2: texto y párrafos justificados) */
+.justificado {
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+
+/* === 4. COMPONENTES Y ESTRUCTURA === */
+
+/* Logotipo de la Barra de Navegación */
+.logo-brand {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Círculo rojo parpadeante (Simula señal en vivo de radio) */
+.pulse-dot-red {
+    width: 8px;
+    height: 8px;
+    background-color: #ff3344;
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulsar 1.5s infinite ease-in-out;
+}
+
+@keyframes pulsar {
+    0% { transform: scale(0.8); opacity: 0.5; }
+    50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 8px #ff3344; }
+    100% { transform: scale(0.8); opacity: 0.5; }
+}
+
+/* Cabezal de la portada (Hero Header) */
+.hero-header {
+    min-height: 90vh; /* Altura de la pantalla */
+    background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.9)), url('../img/antena.png');
+    background-size: cover; /* La imagen cubre todo el header */
+    background-position: center; /* Centra la imagen */
+}
+
+.tag-editorial {
+    font-family: 'Share Tech Mono', monospace;
+    color: #890e0e; /* Color2 de clase */
+    letter-spacing: 4px;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.titulo-principal {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: #ffffff;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.8);
+}
+
+
+.al-aire-badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: #ff3344;
+    border: 1px solid #9f0a16;
+    padding: 4px 15px;
+    border-radius: 30px;
+    display: inline-block;
+    letter-spacing: 2px;
+}
+
+
+/* === 5. ESTILO EDITORIAL DEL TEXTO === */
+
+.parrafo-editorial {
+    font-family: 'Lora', serif;
+    font-size: 1.15rem;
+    line-height: 1.85; /* Espaciado entre líneas cómodo de leer */
+    margin-bottom: 30px;
+}
+
+/* Letras Capitulares (Requisito 5: Letras capitulares grandes al inicio)
+   El selector ::first-letter aplica automáticamente a la primera letra de los párrafos con clase '.capitular'. */
+.parrafo-editorial.capitular::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.5rem;
+    font-weight: 700;
+    float: left; /* Flota a la izquierda para que el texto lo envuelva */
+    line-height: 0.8;
+    margin-top: 5px;
+    margin-right: 10px;
+    color: #7b1010;
+}
+
+
+/* === 6. FRASES DESTACADAS (Requisito 6: Recuadros con fondo claro y borde) === */
+.recuadro-frase {
+    background-color: #fcfbfa; /* Fondo crema muy claro */
+    border: 3px solid #8f1010; /* Borde oscuro y grueso (color6) */
+    color: #621313; /* Texto oscuro para contraste */
+    padding: 35px;
+    border-radius: 2px;
+    margin: 40px auto;
+    max-width: 680px;
+    /* Sombra de bloque rígida tridimensional */
+    box-shadow: 10px 10px 0px #411216; 
+    transition: all 0.3s ease;
+}
+
+.recuadro-frase:hover {
+    transform: translateY(-4px);
+    box-shadow: 15px 15px 0px #2a0509; /* Cambia al púrpura oscuro en hover */
+}
+
+.frase-texto {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.frase-autor {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #000000;
+    font-weight: 600;
+}
+
+
+/* === 7. DETALLES INTERACTIVOS Y MEDIOS === */
+
+/* Tarjeta del audio misterioso de Emma */
+.audio-mensaje-card {
+    background-color: #1a1a1d;
+    border-left: 4px solid #ae1e2a;
+    padding: 25px;
+    border-radius: 4px;
+}
+
+.mensaje-texto {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    color: #ffffff;
+    margin-bottom: 0;
+}
+
+/* Cajas de diálogo de personajes */
+.dialogo-ficha {
+    border-left: 3px solid #a41f1f;
+    padding-left: 20px;
+    margin: 25px 0;
+}
+
+.dialogo-nombre {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    color: #dedbe4;
+    letter-spacing: 1.5px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.dialogo-parrafo {
+    font-family: 'Lora', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0;
+}
+
+/* Diálogos especiales de susurros o del clímax */
+.dialogo-susurro {
+    border-left-color: #ad1420; /* Borde rojo */
+    background-color: rgba(255, 51, 68, 0.03);
+    padding: 15px 20px;
+    border-radius: 0 4px 4px 0;
+}
+
+.dialogo-final {
+    border-left-color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.02);
+    padding: 20px;
+    border-radius: 0 4px 4px 0;
+}
+
+/* Paneles de registro técnico */
+.panel-tension {
+    background-color: #1a1a1d;
+}
+
+.bg-dark-card {
+    background-color: #1e1e21;
+}
+
+/* Caja de videos e imágenes (Requisito 3: imágenes y videos alternando e integrados) */
+.media-box {
+    overflow: hidden;
+    background-color: #0d0d0f;
+    border: 1px solid #2e2e33;
+    transition: all 0.3s ease;
+}
+
+.media-box:hover {
+    transform: translateY(-4px);
+    border-color: #a11035;
+}
+
+.media-pie {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: #8d92a0;
+    padding: 10px 15px;
+    border-top: 1px solid #2e2e33;
+    background-color: #141417;
+}
+
+
+/* === 8. SECCIÓN DE INTEGRANTES (Requisito 8: Fotos en círculo, nombre y rol) === */
+
+.tarjeta-equipo {
+    transition: all 0.3s ease;
+}
+
+.tarjeta-equipo:hover {
+    transform: translateY(-5px);
+    border-color: #c83030 !important;
+}
+
+/* Contenedor de la foto para centrado perfecto */
+.avatar-contenedor {
+    display: flex;
+    justify-content: center;
+}
+
+/* Foto circular con tamaño estándar para los integrantes del grupo */
+.foto-circulo {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover; /* Evita que la foto se deforme al recortarse en círculo */
+    border: 3px solid #6e0606; /* Borde con el color2 de nuestra clase */
+    padding: 3px;
+    background-color: #121214;
+    transition: all 0.3s ease;
+}
+
+.tarjeta-equipo:hover .foto-circulo {
+    border-color: #ff3344; /* Cambia a rojo de alarma en hover */
+    transform: rotate(3deg) scale(1.05); /* Efecto de rotación y zoom simple */
+}
+
+.member-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+.member-bio {
+    line-height: 1.5;
+}
+
